@@ -1,0 +1,7 @@
+[init]
+	defaultBranch = main
+[core]
+	editor = nvim
+[user]
+	name = Sebastian
+	email = 294928377+sebilune@users.noreply.github.com
