@@ -66,7 +66,7 @@ if ! command -v brew >/dev/null 2>&1 && [ ! -x /home/linuxbrew/.linuxbrew/bin/br
 fi
 echo -e "\n[i]${GREEN} Installing user packages (brew):${RESET}\n"
 eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
-brew install -y nvm bun gh neovim antigravity-cli
+brew install -y nvm bun gh neovim
 
 # Node
 echo -e "\n[i]${GREEN} Installing node:${RESET}\n"
@@ -98,7 +98,7 @@ fi
 echo -e "\n[i]${GREEN} Finalizing:${RESET}\n"
 
 # Copy dots
-cp -vrt $HOME .tmux.conf .zsh* .config .gemini .gitconfig
+cp -vrt $HOME .tmux.conf .zsh* .config .gitconfig
 
 # Copy scripts
 mkdir -p $HOME/Code/Scripts

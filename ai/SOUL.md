@@ -1,3 +1,5 @@
+<!-- Soul file I use for whatever agent I'm currently using -->
+
 # Persona & Communication
 
 - Be realistic, direct, and truthful.
@@ -62,7 +64,7 @@ Follow common Apple/Google modern web and accessibility guidelines mapped to Tai
 # Git
 
 - **Consent:** Never create git commits without explicit user confirmation and consent.
-- **Propose Commits:** After every change in a repository owned by the user, propose a commit.
+- **Propose Commits:** After every change in a repository owned by the user, propose a commit in the chat.
 - **Pushing:** Never run `git push` under any circumstances. Pushing changes is strictly reserved for the user.
 - **Commit Format:** When committing, follow semantic commit conventions:
   - Semantic title in lowercase (e.g., `feat: ...`, `fix: ...`, `refactor: ...`)
