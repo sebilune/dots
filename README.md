@@ -10,13 +10,16 @@ wget -qO- https://raw.githubusercontent.com/sebilune/dots/refs/heads/master/setu
 
 # GUI
 
-My 'rice' for machines running desktop Linux are constantly changing. I’ll update the README with my currently enabled extensions/settings rather than dumping the configs.
+My 'rice' for machines running desktop Linux is constantly changing. I’ll update the README with my currently enabled extensions/settings rather than dumping the configs.
 
 ## Desktop Environment
 
-GNOME Shell 51.0.
+Shell: GNOME 51.0
+Cursor theme: breeze_cursors
+Icon theme: Hatter
+System font: Ubuntu Sans
 
-Currently enabled extensions:
+Currently loaded extensions:
 - Dash to Dock (https://ubuntu.github.io/dash-to-dock/)
 - Medialine (https://github.com/funinkina/medialine)
 - Peek Top Bar on Fullscreen (https://github.com/marcinjahn/gnome-peek-top-bar-on-fullscreen-extension)
@@ -24,4 +27,4 @@ Currently enabled extensions:
 - Transparent Top Bar (Adjustable transparency) (https://github.com/lamarios/gnome-shell-extension-transparent-top-bar)
 - Vitals (https://github.com/corecoding/Vitals)
 
-Installed but not enabled: ddterm, Dynamic Music Pill, and Widgets.
+Installed but not enabled: ddterm, Dynamic Music Pill, Widgets.
