@@ -21,10 +21,11 @@ System font: Ubuntu Sans
 
 Currently loaded extensions:
 - Dash to Dock (https://ubuntu.github.io/dash-to-dock/)
-- Medialine (https://github.com/funinkina/medialine)
+- Dynamic Music Pill (https://github.com/Andbal23/dynamic-music-pill)
+- Panel Islands (https://github.com/daunkolo567-cmd/panel-islands)
 - Peek Top Bar on Fullscreen (https://github.com/marcinjahn/gnome-peek-top-bar-on-fullscreen-extension)
 - Privacy Quick Settings (https://github.com/stuarthayhurst/privacy-menu-extension)
-- Transparent Top Bar (Adjustable transparency) (https://github.com/lamarios/gnome-shell-extension-transparent-top-bar)
 - Vitals (https://github.com/corecoding/Vitals)
+- Workspace Number Indicator (https://github.com/nielsonrolim/workspace-number-indicator)
 
-Installed but not enabled: ddterm, Dynamic Music Pill, Widgets.
+Installed but not enabled: ddterm, Medialine, Transparent Top Bar (Adjustable transparency), Widgets, Workspace Bar.
