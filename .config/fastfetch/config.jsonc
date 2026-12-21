@@ -4,19 +4,20 @@
     "type": "file",
     "source": "~/.local/share/fastfetch/images/ff.txt",
     "color": {
-      "1": "#4CAF50",
-      "2": "#66FF66",
-      "3": "#B8FFB8"
+      "1": "#B8FFB8"
     },
     "padding" : {
       "top": 0,
       "bottom": 0,
-      "right": 0,
+      "right": 4,
       "left": 0
     }
   },
   "display": {
-    "separator": " "
+    "separator": " ",
+    "size": {
+      "binaryPrefix": "si"
+    }
   },
   "modules": [
     "break",
@@ -50,7 +51,8 @@
     {
       "type": "memory",
       "key": " ",
-      "keyColor": "22;38;2;184;255;184"
+      "keyColor": "22;38;2;184;255;184",
+      "format": "{1} / {2}"
     },
     {
       "type": "packages",
