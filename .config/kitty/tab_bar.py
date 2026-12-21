@@ -3,7 +3,7 @@ from kitty.tab_bar import DrawData, ExtraData, TabBarData, as_rgb
 from kitty.utils import color_as_int
 
 
-TAB_GAP = 2
+TAB_GAP = 1
 MAX_VISIBLE_TABS = 9
 options = get_options()
 ACTIVE_BACKGROUND = as_rgb(color_as_int(options.color7 or "#FFFFFF"))
