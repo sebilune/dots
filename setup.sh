@@ -100,6 +100,10 @@ echo -e "\n[i]${GREEN} Finalizing:${RESET}\n"
 # Copy dots
 cp -vrt $HOME .tmux.conf .zsh* .config .gitconfig
 
+# Install Fastfetch logo
+mkdir -p "$HOME/.local/share/fastfetch/images"
+cp -v assets/fastfetch/ff.txt "$HOME/.local/share/fastfetch/images/ff.txt"
+
 # Copy scripts
 mkdir -p $HOME/Code/Scripts
 cp -vt $HOME/Code/Scripts ./scripts/*
