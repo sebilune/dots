@@ -6,7 +6,7 @@ HISTSIZE=400
 SAVEHIST=400
 
 # Prompt
-base_prompt='%K{#FFFFFF}%F{#000000} %n%F{#B568F2}@%F{#000000}%m %k%f'
+base_prompt='%K{#FFFFFF}%F{#000000} %F{#606060}%n%F{#000000}@%F{#606060}%m%F{#000000} %k%f'
 base_prompt_no_color=' %n@%m '
 prompt_gap=' '
 post_prompt='%b%f%k'
@@ -29,11 +29,7 @@ custom_prompt_precmd() {
   fi
 
   path_display=${path_display//\%/%%}
-  if [[ "$path_display" == '~'* ]]; then
-    path_display=${path_display/#\~/%F{#B568F2}~%F{#FFFFFF}}
-  else
-    path_display="%F{#FFFFFF}${path_display}"
-  fi
+  path_display="%F{#FFFFFF}${path_display}"
   path_prompt="%B${path_display}${path_newline}%F{#FFFFFF}"
 
   PS1="$base_prompt$prompt_gap$path_prompt${prompt_space}%# $post_prompt"
