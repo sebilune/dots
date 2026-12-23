@@ -5,7 +5,7 @@ Sets up the basics I use in headless environments, such as packages, shell, brew
 I’m not sure why you’d run this, it’s mainly for my own systems.
 
 ```bash
-wget -qO- https://raw.githubusercontent.com/sebilune/dots/refs/heads/master/setup.sh | bash
+wget -qO- https://raw.githubusercontent.com/sebilune/dots/refs/heads/main/setup.sh | bash
 ```
 
 # GUI
