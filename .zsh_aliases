@@ -25,8 +25,8 @@ alias e='exit'
 # Better Shell/Utils
 # ==================
 
-cd='z'
-cat='batcat -p'
+alias cd='z'
+alias cat='batcat -p'
 
 alias ls='eza'
 alias la='eza -la'
