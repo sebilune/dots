@@ -149,10 +149,7 @@ loaded = sorted(
 )
 
 unloaded_uuids = set(installed)
-unloaded_uuids.update(
-    uuid for uuid, details in live.items()
-    if not details["enabled"]
-)
+unloaded_uuids.update(uuid for uuid, details in live.items() if not details["enabled"])
 
 unloaded = []
 for uuid in unloaded_uuids:
