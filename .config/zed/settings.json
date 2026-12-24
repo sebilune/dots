@@ -1,0 +1,94 @@
+// Zed settings
+//
+// For information on how to configure Zed, see the Zed
+// documentation: https://zed.dev/docs/configuring-zed
+//
+// To see all of Zed's default settings without changing your
+// custom settings, run `zed: open default settings` from the
+// command palette (cmd-shift-p / ctrl-shift-p)
+
+{
+  "base_keymap": "None",
+
+  "git": {
+    "date_format": "locale",
+  },
+  "completions": {
+    "lsp": true,
+  },
+  "soft_wrap": "editor_width",
+  "tab_bar": {
+    "show": false,
+    "show_tab_bar_buttons": false,
+    "show_nav_history_buttons": false,
+  },
+  "edit_predictions": {
+    "mode": "eager",
+    "provider": "copilot",
+    "allow_data_collection": "no",
+  },
+  "status_bar": {
+    "show_active_file": false,
+  },
+  "debugger": {
+    "button": false,
+  },
+  "search": {
+    "button": true,
+  },
+  "title_bar": {
+    "show_branch_status_icon": false,
+    "show_sign_in": false,
+  },
+  "vim": {
+    "toggle_relative_line_numbers": true,
+  },
+  "relative_line_numbers": "disabled",
+  "project_panel": {
+    "dock": "right",
+  },
+  "outline_panel": {
+    "dock": "right",
+  },
+  "agent": {
+    "dock": "left",
+  },
+  "git_panel": {
+    "dock": "right",
+  },
+  "cli_default_open_behavior": "existing_window",
+  "ui_font_family": "JetBrains Mono",
+  "buffer_font_family": "JetBrains Mono",
+  "terminal": {
+    "flexible": true,
+    "font_size": 16.0,
+    "font_family": "JetBrains Mono",
+    "line_height": "standard",
+  },
+  "tabs": {
+    "git_status": true,
+  },
+  "collaboration_panel": {
+    "dock": "right",
+    "button": false,
+  },
+  "format_on_save": "on",
+  "formatter": "prettier",
+  "prettier": {
+    "tabWidth": 2,
+  },
+  "icon_theme": {
+    "mode": "dark",
+    "light": "Material Icon Theme",
+    "dark": "Material Icon Theme",
+  },
+  "telemetry": {
+    "diagnostics": false,
+    "metrics": false,
+    "anthropic_retention": false,
+  },
+  "vim_mode": true,
+  "ui_font_size": 16.0,
+  "buffer_font_size": 16.0,
+  "theme": "Carbonfox - blurred",
+}
