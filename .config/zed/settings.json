@@ -8,24 +8,90 @@
 // command palette (cmd-shift-p / ctrl-shift-p)
 
 {
+  // =========
+  // Core Mode
+  // =========
   "base_keymap": "None",
-
-  "git": {
-    "date_format": "locale",
+  "vim_mode": true,
+  "relative_line_numbers": "disabled",
+  "vim": {
+    "toggle_relative_line_numbers": true,
   },
+  "cli_default_open_behavior": "existing_window",
+
+  // ======
+  // Editor
+  // ======
+  "soft_wrap": "editor_width",
   "completions": {
     "lsp": true,
   },
-  "soft_wrap": "editor_width",
-  "tab_bar": {
-    "show": false,
-    "show_tab_bar_buttons": false,
-    "show_nav_history_buttons": false,
+  "format_on_save": "on",
+  "formatter": "prettier",
+  "prettier": {
+    "tabWidth": 2,
   },
+  "tabs": {
+    "git_status": true,
+  },
+  "buffer_font_family": "JetBrains Mono",
+  "buffer_font_size": 16.0,
+
+  // ================
+  // Edit Predictions
+  // ================
   "edit_predictions": {
     "mode": "eager",
     "provider": "copilot",
     "allow_data_collection": "no",
+  },
+
+  // ===
+  // Git
+  // ===
+  "git": {
+    "date_format": "locale",
+  },
+
+  // ======
+  // Panels
+  // ======
+  "project_panel": {
+    "dock": "right",
+  },
+  "outline_panel": {
+    "dock": "right",
+  },
+  "agent": {
+    "dock": "left",
+  },
+  "git_panel": {
+    "dock": "right",
+  },
+  "collaboration_panel": {
+    "dock": "right",
+    "button": false,
+  },
+
+  // ========
+  // Terminal
+  // ========
+  "terminal": {
+    "flexible": true,
+    "font_size": 16.0,
+    "font_family": "JetBrains Mono",
+    "line_height": "standard",
+  },
+
+  // ==
+  // UI
+  // ==
+  "ui_font_family": "JetBrains Mono",
+  "ui_font_size": 16.0,
+  "tab_bar": {
+    "show": false,
+    "show_tab_bar_buttons": false,
+    "show_nav_history_buttons": false,
   },
   "status_bar": {
     "show_active_file": false,
@@ -40,55 +106,19 @@
     "show_branch_status_icon": false,
     "show_sign_in": false,
   },
-  "vim": {
-    "toggle_relative_line_numbers": true,
-  },
-  "relative_line_numbers": "disabled",
-  "project_panel": {
-    "dock": "right",
-  },
-  "outline_panel": {
-    "dock": "right",
-  },
-  "agent": {
-    "dock": "left",
-  },
-  "git_panel": {
-    "dock": "right",
-  },
-  "cli_default_open_behavior": "existing_window",
-  "ui_font_family": "JetBrains Mono",
-  "buffer_font_family": "JetBrains Mono",
-  "terminal": {
-    "flexible": true,
-    "font_size": 16.0,
-    "font_family": "JetBrains Mono",
-    "line_height": "standard",
-  },
-  "tabs": {
-    "git_status": true,
-  },
-  "collaboration_panel": {
-    "dock": "right",
-    "button": false,
-  },
-  "format_on_save": "on",
-  "formatter": "prettier",
-  "prettier": {
-    "tabWidth": 2,
-  },
   "icon_theme": {
     "mode": "dark",
     "light": "Material Icon Theme",
     "dark": "Material Icon Theme",
   },
+  "theme": "Carbonfox - blurred",
+
+  // =========
+  // Telemetry
+  // =========
   "telemetry": {
     "diagnostics": false,
     "metrics": false,
     "anthropic_retention": false,
-  },
-  "vim_mode": true,
-  "ui_font_size": 16.0,
-  "buffer_font_size": 16.0,
-  "theme": "Carbonfox - blurred",
+  }
 }
