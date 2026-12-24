@@ -27,7 +27,75 @@
     "lsp": true,
   },
   "format_on_save": "on",
-  "formatter": "prettier",
+  "languages": {
+    "Astro": {
+      "formatter": "prettier",
+    },
+    "Blade": {
+      "formatter": "prettier",
+    },
+    "CSS": {
+      "formatter": "prettier",
+    },
+    "GraphQL": {
+      "formatter": "prettier",
+    },
+    "HTML": {
+      "formatter": "prettier",
+    },
+    "Java": {
+      "formatter": "prettier",
+    },
+    "JavaScript": {
+      "formatter": "prettier",
+    },
+    "JSON": {
+      "formatter": "prettier",
+    },
+    "JSONC": {
+      "formatter": "prettier",
+    },
+    "LaTeX": {
+      "formatter": "prettier",
+    },
+    "Markdown": {
+      "formatter": "prettier",
+    },
+    "PHP": {
+      "formatter": "prettier",
+    },
+    "Python": {
+      "formatter": {
+        "language_server": {
+          "name": "ruff",
+        },
+      },
+    },
+    "SCSS": {
+      "formatter": "prettier",
+    },
+    "Svelte": {
+      "formatter": "prettier",
+    },
+    "TSX": {
+      "formatter": "prettier",
+    },
+    "Twig": {
+      "formatter": "prettier",
+    },
+    "TypeScript": {
+      "formatter": "prettier",
+    },
+    "Vue.js": {
+      "formatter": "prettier",
+    },
+    "XML": {
+      "formatter": "prettier",
+    },
+    "YAML": {
+      "formatter": "prettier",
+    },
+  },
   "prettier": {
     "tabWidth": 2,
   },
