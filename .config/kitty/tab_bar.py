@@ -5,9 +5,9 @@ from kitty.utils import color_as_int
 
 MAX_VISIBLE_TABS = 9
 options = get_options()
-ACTIVE_BACKGROUND = as_rgb(0x3A3A3A)
+ACTIVE_BACKGROUND = as_rgb(0x1C1C1C)
 ACTIVE_FOREGROUND = as_rgb(color_as_int(options.foreground))
-INACTIVE_BACKGROUND = as_rgb(0x1F1F1F)
+INACTIVE_BACKGROUND = as_rgb(0x101010)
 INACTIVE_FOREGROUND = as_rgb(color_as_int(options.foreground))
 NUMBER_COLOR = as_rgb(color_as_int(options.color5 or "#B568F2"))
 
