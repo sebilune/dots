@@ -10,7 +10,7 @@ wget -qO- https://raw.githubusercontent.com/sebilune/dots/refs/heads/main/setup.
 
 # GUI
 
-My 'rice' for machines running desktop Linux is constantly changing. I’ll update the README with my currently enabled extensions/settings rather than dumping the configs.
+My 'rice' for machines running desktop Linux is constantly changing. I’ll update the README with my common enabled extensions/settings rather than dumping the configs.
 
 ## Desktop Environment
 
@@ -21,11 +21,12 @@ System font: Ubuntu Sans
 
 Currently loaded extensions:
 - Dash to Dock (https://ubuntu.github.io/dash-to-dock/)
-- Dynamic Music Pill (https://github.com/Andbal23/dynamic-music-pill)
+- Just Perfection (https://gitlab.gnome.org/jrahmatzadeh/just-perfection)
+- Medialine (https://github.com/funinkina/medialine)
 - Panel Islands (https://github.com/daunkolo567-cmd/panel-islands)
-- Peek Top Bar on Fullscreen (https://github.com/marcinjahn/gnome-peek-top-bar-on-fullscreen-extension)
 - Privacy Quick Settings (https://github.com/stuarthayhurst/privacy-menu-extension)
+- Rounded Window Corners Native (https://github.com/ztrahmet/rounded-window-corners)
 - Vitals (https://github.com/corecoding/Vitals)
 - Workspace Number Indicator (https://github.com/nielsonrolim/workspace-number-indicator)
 
-Installed but not enabled: ddterm, Medialine, Transparent Top Bar (Adjustable transparency), Widgets, Workspace Bar.
+Installed but not enabled: Top Panel Logo, Transparent Top Bar (Adjustable transparency)
