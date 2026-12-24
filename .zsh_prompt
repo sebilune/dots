@@ -1,8 +1,6 @@
 # ~/.zsh_prompt
 
 # Options: full, compact
-STYLE=compact
-
 post_prompt='%b%f%k'
 prompt_newline=$'\n%{\r%}'
 
@@ -69,11 +67,11 @@ add-zsh-hook -d precmd custom_prompt_precmd
 add-zsh-hook -d precmd full_prompt_precmd
 add-zsh-hook -d precmd compact_prompt_precmd
 
-case $STYLE in
+case $PROMPT_PRESET in
   full) add-zsh-hook precmd full_prompt_precmd ;;
   compact) add-zsh-hook precmd compact_prompt_precmd ;;
   *)
-    print -u2 -- "Invalid STYLE: $STYLE (expected full or compact)"
+    print -u2 -- "Invalid PROMPT_PRESET: $PROMPT_PRESET (expected full or compact)"
     return 1
     ;;
 esac

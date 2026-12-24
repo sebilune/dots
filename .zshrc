@@ -6,6 +6,7 @@ HISTSIZE=400
 SAVEHIST=400
 
 # Prompt
+PROMPT_PRESET='compact'
 source ~/.zsh_prompt
 
 # Enable command auto-correction
