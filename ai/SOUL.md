@@ -64,6 +64,7 @@ Follow common Apple/Google modern web and accessibility guidelines mapped to Tai
 # Git
 
 - **Consent:** Never create git commits without explicit user confirmation and consent.
+- **Co-author:** Never add an AI co-author trailer or otherwise attribute commit authorship to AI; all commits must be authored as the user.
 - **Propose Commits:** After every change in a repository owned by the user, propose a commit in the chat.
 - **Pushing:** Never run `git push` under any circumstances. Pushing changes is strictly reserved for the user.
 - **Commit Format:** When committing, follow semantic commit conventions:
