@@ -1457,6 +1457,9 @@
   {
     "context": "Terminal",
     "bindings": {
+      "ctrl-shift-c": "terminal::Copy",
+      "ctrl-shift-v": "terminal::Paste",
+      "shift-insert": "terminal::Paste",
       "ctrl-j": "terminal_panel::Toggle",
       "ctrl-t": "workspace::NewTerminal",
       "ctrl-w": "pane::CloseActiveItem",
