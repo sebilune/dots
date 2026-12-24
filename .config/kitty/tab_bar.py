@@ -5,10 +5,10 @@ from kitty.utils import color_as_int
 
 MAX_VISIBLE_TABS = 9
 options = get_options()
-ACTIVE_BACKGROUND = as_rgb(0x1C1C1C)
-ACTIVE_FOREGROUND = as_rgb(color_as_int(options.foreground))
-INACTIVE_BACKGROUND = as_rgb(0x101010)
-INACTIVE_FOREGROUND = as_rgb(color_as_int(options.foreground))
+ACTIVE_BACKGROUND = as_rgb(color_as_int(options.active_tab_background))
+ACTIVE_FOREGROUND = as_rgb(color_as_int(options.active_tab_foreground))
+INACTIVE_BACKGROUND = as_rgb(color_as_int(options.inactive_tab_background))
+INACTIVE_FOREGROUND = as_rgb(color_as_int(options.inactive_tab_foreground))
 NUMBER_COLOR = as_rgb(color_as_int(options.color5 or "#B568F2"))
 
 _layout_tabs: dict[int, list[tuple[str, bool]]] = {}
