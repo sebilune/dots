@@ -1,9 +1,12 @@
 # ~/.zsh_prompt
 
+# Options: full, compact
+STYLE=compact
+
 post_prompt='%b%f%k'
 prompt_newline=$'\n%{\r%}'
 
-custom_prompt_precmd() {
+full_prompt_precmd() {
   setopt localoptions noxtrace nowarncreateglobal
   local space_left path_prompt prompt_space path_display path_leader path_newline prompt_prefix slash_color path_color
 
@@ -39,5 +42,38 @@ custom_prompt_precmd() {
   PS3="$path_prompt${prompt_space}${prompt_prefix}?# $post_prompt"
 }
 
+compact_prompt_precmd() {
+  setopt localoptions noxtrace nowarncreateglobal
+  local path_display path_prompt path_prefix slash_color path_color
+
+  path_display=$(print -P '%3~')
+
+  if [[ -n $path_display ]]; then
+    path_display=${path_display//\%/%%}
+    slash_color='%F{#ff6fae}'
+    path_color='%F{#FFFFFF}'
+    path_display=${path_display//\//${slash_color}/${path_color}}
+    path_prompt="%B%F{#ff6fae}(%F{#FFFFFF}${path_display}%F{#ff6fae})%F{#FFFFFF}"
+    path_prefix="${path_prompt} "
+  else
+    path_prefix=''
+  fi
+
+  PS1="${path_prefix}%F{#FFFFFF}>%f $post_prompt"
+  PS2="${path_prefix}%F{#FFFFFF}%_>%f $post_prompt"
+  PS3="${path_prefix}%F{#FFFFFF}?#%f $post_prompt"
+}
+
 autoload -Uz add-zsh-hook
-add-zsh-hook precmd custom_prompt_precmd
+add-zsh-hook -d precmd custom_prompt_precmd
+add-zsh-hook -d precmd full_prompt_precmd
+add-zsh-hook -d precmd compact_prompt_precmd
+
+case $STYLE in
+  full) add-zsh-hook precmd full_prompt_precmd ;;
+  compact) add-zsh-hook precmd compact_prompt_precmd ;;
+  *)
+    print -u2 -- "Invalid STYLE: $STYLE (expected full or compact)"
+    return 1
+    ;;
+esac
