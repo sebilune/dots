@@ -1,4 +1,10 @@
-from kitty.fast_data_types import Screen, get_boss, get_options, wcswidth
+from kitty.fast_data_types import (
+    Screen,
+    get_boss,
+    get_options,
+    split_into_graphemes,
+    wcswidth,
+)
 from kitty.tab_bar import DrawData, ExtraData, TabBarData, as_rgb
 from kitty.utils import color_as_int
 
@@ -33,13 +39,15 @@ def _truncate_to_width(text: str, width: int) -> str:
     if wcswidth(text) <= width:
         return text
 
-    result = ""
-    for char in text:
-        candidate = result + char
-        if wcswidth(candidate) > width:
+    result: list[str] = []
+    used_width = 0
+    for grapheme in split_into_graphemes(text):
+        grapheme_width = wcswidth(grapheme)
+        if grapheme_width < 0 or used_width + grapheme_width > width:
             break
-        result = candidate
-    return result
+        result.append(grapheme)
+        used_width += grapheme_width
+    return "".join(result)
 
 
 def _choose_viewport(
