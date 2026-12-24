@@ -30,6 +30,7 @@ PACKAGES=(
   eza
   zoxide
   zsh
+  bat
 
   # Dev
   vim
