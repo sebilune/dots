@@ -9,6 +9,11 @@
 // Base Vim keybinds (Imported from Zed)
 [
   {
+    "bindings": {
+      "enter": "menu::Confirm",
+    },
+  },
+  {
     "context": "VimControl && !menu",
     "bindings": {
       "i": ["vim::PushObject", { "around": false }],
@@ -1201,6 +1206,7 @@
   {
     "context": "Picker > Editor",
     "bindings": {
+      "backspace": "editor::Backspace",
       "ctrl-h": "editor::Backspace",
       "ctrl-u": "editor::DeleteToBeginningOfLine",
       "ctrl-w": "editor::DeleteToPreviousWordStart",
@@ -1412,6 +1418,19 @@
   // ==========
   // Copy/Paste
   // ==========
+  {
+    "context": "Editor && !VimControl",
+    "bindings": {
+      "backspace": "editor::Backspace",
+      "shift-backspace": "editor::Backspace",
+    },
+  },
+  {
+    "context": "Editor && mode == full && !VimControl && !menu && !Picker",
+    "bindings": {
+      "enter": "editor::Newline",
+    },
+  },
   {
     "context": "Editor",
     "bindings": {
