@@ -24,6 +24,7 @@ PACKAGES=(
   # System
   btop
   ufw
+  man
 
   # Shell
   eza
