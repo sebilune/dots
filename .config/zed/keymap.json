@@ -370,6 +370,8 @@
   {
     "context": "vim_mode == insert",
     "bindings": {
+      "enter": "editor::Newline",
+      "backspace": "editor::Backspace",
       "ctrl-c": "vim::NormalBefore",
       "ctrl-[": "vim::NormalBefore",
       "escape": "vim::NormalBefore",
