@@ -5,6 +5,13 @@ set -eu
 GREEN="\e[1;32m"
 RESET="\e[0m"
 
+# Just in case (Ubuntu-based)
+if dpkg-query -W -f='${db:Status-Status}' snapd 2>/dev/null | grep -q '^installed$'; then
+  echo -e "[i]${GREEN} Removing snap(d):${RESET}\n"
+  sudo apt purge snapd
+  sudo apt-mark hold snapd
+fi
+
 echo -e "[i]${GREEN} Updating system packages:${RESET}\n"
 
 sudo apt update
