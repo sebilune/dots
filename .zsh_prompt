@@ -16,8 +16,8 @@ custom_prompt_precmd() {
     path_display=$(print -P "%(2~|%${space_left}<...<%~|)")
     path_newline=$prompt_newline
     prompt_space=''
-    path_leader='╭─ '
-    prompt_prefix='%F{#FFFFFF}╰─ '
+    path_leader='%B╭─ '
+    prompt_prefix='%F{#FFFFFF}%B╰─ '
   fi
 
   if [[ -z $path_display ]]; then
