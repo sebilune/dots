@@ -8,6 +8,10 @@ export EDITOR=vim
 export LC_ALL=en_US.UTF-8
 export LANG=en_US.UTF-8
 
+# Telemetry
+export DO_NOT_TRACK=true
+export GH_TELEMETRY=false
+
 # Homebrew
 eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
 
