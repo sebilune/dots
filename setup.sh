@@ -33,7 +33,6 @@ PACKAGES=(
   # Dev
   vim
   tmux
-  kitty
 
   # Misc
   fastfetch
