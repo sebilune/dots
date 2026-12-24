@@ -1,13 +1,18 @@
 # ~/.zsh_aliases
 
+# ===
 # Any
-alias cd='z'
+# ===
+
 alias jdk='sudo update-alternatives --config java'
 alias fetch='fastfetch'
 alias vim='nvim'
-alias bat='upower -d'
+alias battery='upower -d'
 
-# Keybinds
+# ===============
+# Keybinds/Single
+# ===============
+
 alias f='fastfetch'
 alias s='btop'
 alias c='clear'
@@ -16,16 +21,24 @@ alias t='tmux a || tmux'
 alias u='sudo dnf upgrade && sudo dnf autoremove'
 alias e='exit'
 
-# Eza
+# ==================
+# Better Shell/Utils
+# ==================
+
+cd='z'
+cat='batcat -p'
+
 alias ls='eza'
 alias la='eza -la'
 alias ll='eza -l'
 
-# Python
-alias py='python'
 alias python='python3'
+alias py='python'
 
+# ===
 # Git
+# ===
+
 alias gs='git status --short'
 alias ga='git add'
 alias gc='git commit'
