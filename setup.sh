@@ -10,21 +10,21 @@ RESET="\e[0m"
 # snap
 if dpkg-query -W -f='${db:Status-Status}' snapd 2>/dev/null | grep -q '^installed$'; then
   echo -e "[i]${GREEN} Removing snap(d):${RESET}\n"
-  sudo apt purge snapd
+  sudo apt purge snapd -y
 fi
 sudo apt-mark hold snapd
 
 # ubuntu-insights
 if dpkg-query -W -f='${db:Status-Status}' ubuntu-insights 2>/dev/null | grep -q '^installed$'; then
   echo -e "[i]${GREEN} Removing ubuntu-insights (telemetry):${RESET}\n"
-  sudo apt purge ubuntu-insights
+  sudo apt purge ubuntu-insights -y
 fi
 sudo apt-mark hold ubuntu-insights
 
 # popularity-contest
 if dpkg-query -W -f='${db:Status-Status}' popularity-contest 2>/dev/null | grep -q '^installed$'; then
   echo -e "[i]${GREEN} Removing popularity-contest (telemetry):${RESET}\n"
-  sudo apt purge popularity-contest
+  sudo apt purge popularity-contest -y
 fi
 sudo apt-mark hold popularity-contest
 
