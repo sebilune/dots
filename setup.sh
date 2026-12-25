@@ -43,10 +43,11 @@ PACKAGES=(
   util-linux
   rsync
   ffmpeg
-
-  # Essential
   man
+
+  # System
   ufw
+  zram
 
   # Shell
   eza
