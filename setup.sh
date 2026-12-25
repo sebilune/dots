@@ -44,10 +44,9 @@ PACKAGES=(
   rsync
   ffmpeg
 
-  # System
-  btop
-  ufw
+  # Essential
   man
+  ufw
 
   # Shell
   eza
@@ -58,6 +57,7 @@ PACKAGES=(
   # Dev
   vim
   tmux
+  fzf
 
   # Misc
   fastfetch
