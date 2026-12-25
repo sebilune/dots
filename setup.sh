@@ -60,6 +60,9 @@ PACKAGES=(
   tmux
   fzf
   btop
+  zip
+  unzip
+  unrar
 
   # Misc
   fastfetch
