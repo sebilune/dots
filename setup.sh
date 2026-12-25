@@ -58,6 +58,7 @@ PACKAGES=(
   vim
   tmux
   fzf
+  btop
 
   # Misc
   fastfetch
