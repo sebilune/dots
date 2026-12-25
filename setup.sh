@@ -44,6 +44,9 @@ PACKAGES=(
   rsync
   ffmpeg
   man
+  zip
+  unzip
+  unrar
 
   # System
   ufw
@@ -60,9 +63,6 @@ PACKAGES=(
   tmux
   fzf
   btop
-  zip
-  unzip
-  unrar
 
   # Misc
   fastfetch
