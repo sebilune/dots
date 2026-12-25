@@ -5,15 +5,31 @@ set -eu
 GREEN="\e[1;32m"
 RESET="\e[0m"
 
-# Just in case (Ubuntu-based)
+# Just in case removals (Ubuntu-based systems)
+
+# snap
 if dpkg-query -W -f='${db:Status-Status}' snapd 2>/dev/null | grep -q '^installed$'; then
   echo -e "[i]${GREEN} Removing snap(d):${RESET}\n"
   sudo apt purge snapd
-  sudo apt-mark hold snapd
 fi
+sudo apt-mark hold snapd
 
+# ubuntu-insights
+if dpkg-query -W -f='${db:Status-Status}' ubuntu-insights 2>/dev/null | grep -q '^installed$'; then
+  echo -e "[i]${GREEN} Removing ubuntu-insights (telemetry):${RESET}\n"
+  sudo apt purge ubuntu-insights
+fi
+sudo apt-mark hold ubuntu-insights
+
+# popularity-contest
+if dpkg-query -W -f='${db:Status-Status}' popularity-contest 2>/dev/null | grep -q '^installed$'; then
+  echo -e "[i]${GREEN} Removing popularity-contest (telemetry):${RESET}\n"
+  sudo apt purge popularity-contest
+fi
+sudo apt-mark hold popularity-contest
+
+# Update
 echo -e "[i]${GREEN} Updating system packages:${RESET}\n"
-
 sudo apt update
 sudo apt upgrade -y
 sudo apt autoremove -y
@@ -116,7 +132,7 @@ cp -vrt $HOME .tmux.conf .zsh* .config .gitconfig
 mkdir -p $HOME/Code/Scripts
 cp -vt $HOME/Code/Scripts ./scripts/*
 
-# Symlink script copy to ~/.local/bin
+# Symlink update.sh copy to ~/.local/bin/update
 mkdir -p $HOME/.local/bin/
 if [ ! -L "$HOME/.local/bin/update" ]; then
   ln -sf $HOME/Code/Scripts/update.sh $HOME/.local/bin/update
