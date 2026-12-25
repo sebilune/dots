@@ -10,6 +10,8 @@ from kitty.utils import color_as_int
 
 
 MAX_VISIBLE_TABS = 9
+MAX_TAB_CONTENT_WIDTH = 40
+TRUNCATION_MARKER = "..."
 options = get_options()
 ACTIVE_BACKGROUND = as_rgb(color_as_int(options.active_tab_background))
 ACTIVE_FOREGROUND = as_rgb(color_as_int(options.active_tab_foreground))
@@ -26,28 +28,41 @@ def _tab_width(index: int, title: str) -> int:
     return len(str(index)) + wcswidth(title) + 3
 
 
-def _viewport_width(tabs: list[tuple[str, bool]], start: int, end: int) -> int:
+def _visible_tab_width_limit(columns: int, tab_count: int) -> int:
+    return min(MAX_TAB_CONTENT_WIDTH, max(1, columns // tab_count))
+
+
+def _viewport_width(
+    tabs: list[tuple[str, bool]], start: int, end: int, columns: int
+) -> int:
+    # Measure truncated labels against their share of the available columns.
+    max_tab_width = _visible_tab_width_limit(columns, end - start + 1)
     return sum(
-        _tab_width(index + 1, tabs[index][0])
+        min(_tab_width(index + 1, tabs[index][0]), max_tab_width)
         for index in range(start, end + 1)
     )
 
 
-def _truncate_to_width(text: str, width: int) -> str:
+def _truncate_to_width(text: str, width: int, suffix: str = "") -> str:
     if width <= 0:
         return ""
     if wcswidth(text) <= width:
         return text
 
+    suffix_width = wcswidth(suffix)
+    if suffix_width > width:
+        suffix = ""
+        suffix_width = 0
+
     result: list[str] = []
     used_width = 0
     for grapheme in split_into_graphemes(text):
         grapheme_width = wcswidth(grapheme)
-        if grapheme_width < 0 or used_width + grapheme_width > width:
+        if grapheme_width < 0 or used_width + grapheme_width > width - suffix_width:
             break
         result.append(grapheme)
         used_width += grapheme_width
-    return "".join(result)
+    return "".join(result) + suffix
 
 
 def _choose_viewport(
@@ -61,7 +76,7 @@ def _choose_viewport(
         (i for i, (_, is_active) in enumerate(tabs) if is_active),
         0,
     )
-    max_visible = min(MAX_VISIBLE_TABS, count)
+    max_visible = min(MAX_VISIBLE_TABS, count, max(1, columns))
 
     for visible_count in range(max_visible, 0, -1):
         min_start = max(0, active - visible_count + 1)
@@ -76,7 +91,7 @@ def _choose_viewport(
         )
         for start in starts:
             end = start + visible_count - 1
-            if _viewport_width(tabs, start, end) <= columns:
+            if _viewport_width(tabs, start, end, columns) <= columns:
                 return start, end
 
     return active, active
@@ -89,8 +104,9 @@ def _set_viewport(
     columns: int,
 ) -> None:
     start, end = viewport
+    max_tab_width = _visible_tab_width_limit(columns, end - start + 1)
     natural_widths = tuple(
-        _tab_width(index + 1, tabs[index][0])
+        min(_tab_width(index + 1, tabs[index][0]), max_tab_width)
         for index in range(start, end + 1)
     )
     remaining = columns - sum(natural_widths)
@@ -169,32 +185,25 @@ def draw_tab(
     width = _visible_widths[os_window_id][tab_index - start]
     number = f" {index} "
     title = f"{tab.title} "
-    natural_width = wcswidth(number) + wcswidth(title)
-    if natural_width <= width:
-        padding = width - natural_width
-        left_padding = padding // 2
-        if left_padding:
-            screen.draw(" " * left_padding)
-        cursor.fg = NUMBER_COLOR
+    content_width = min(width, MAX_TAB_CONTENT_WIDTH)
+    if wcswidth(number) + wcswidth(title) > content_width:
+        number = _truncate_to_width(number, content_width)
+        title_width = content_width - wcswidth(number)
+        title = _truncate_to_width(title, title_width, TRUNCATION_MARKER)
+
+    padding = width - wcswidth(number) - wcswidth(title)
+    left_padding = padding // 2
+    if left_padding:
+        screen.draw(" " * left_padding)
+    cursor.fg = NUMBER_COLOR
+    if number:
         screen.draw(number)
-        cursor.fg = ACTIVE_FOREGROUND if tab.is_active else INACTIVE_FOREGROUND
+    cursor.fg = ACTIVE_FOREGROUND if tab.is_active else INACTIVE_FOREGROUND
+    if title:
         screen.draw(title)
-        right_padding = padding - left_padding
-        if right_padding:
-            screen.draw(" " * right_padding)
-    else:
-        number = _truncate_to_width(number, width)
-        cursor.fg = NUMBER_COLOR
-        if number:
-            screen.draw(number)
-        remaining = width - wcswidth(number)
-        title = _truncate_to_width(title, remaining)
-        cursor.fg = ACTIVE_FOREGROUND if tab.is_active else INACTIVE_FOREGROUND
-        if title:
-            screen.draw(title)
-        right_padding = remaining - wcswidth(title)
-        if right_padding:
-            screen.draw(" " * right_padding)
+    right_padding = padding - left_padding
+    if right_padding:
+        screen.draw(" " * right_padding)
     cursor.bg = cursor.fg = 0
     cursor.bold = cursor.italic = cursor.dim = False
     return cursor.x
