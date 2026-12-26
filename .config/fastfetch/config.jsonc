@@ -4,7 +4,7 @@
     "type": "file",
     "source": "~/.local/share/fastfetch/images/ff.txt",
     "color": {
-      "1": "#B8FFB8"
+      "1": "22;38;2;184;255;184"
     },
     "padding" : {
       "top": 0,
@@ -25,7 +25,7 @@
     {
       "type": "title",
       "keyWidth": 10,
-      "format": "{#white}{user-name}{##B8FFB8}@{#white}{host-name}{#}"
+      "format": "{user-name}{#22;38;2;184;255;184}@{#}{host-name}"
     },
     "break",
     {
