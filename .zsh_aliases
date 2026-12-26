@@ -26,7 +26,7 @@ alias e='exit'
 # ==================
 
 alias cd='z'
-alias cat='batcat -p'
+alias cat='batcat -pp'
 
 alias ls='eza'
 alias la='eza -la'
