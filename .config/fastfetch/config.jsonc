@@ -4,7 +4,7 @@
     "type": "file",
     "source": "~/.local/share/fastfetch/images/ff.txt",
     "color": {
-      "1": "22;38;2;184;255;184"
+      "1": "default"
     },
     "padding" : {
       "top": 0,
@@ -14,7 +14,7 @@
     }
   },
   "display": {
-    "separator": " ",
+    "separator": ": ",
     "size": {
       "binaryPrefix": "si"
     }
@@ -25,60 +25,50 @@
     {
       "type": "title",
       "keyWidth": 10,
-      "format": "{user-name}{#22;38;2;184;255;184}@{#}{host-name}"
+      "format": "{user-name}@{host-name}"
     },
     "break",
     {
       "type": "os",
-      "key": " ",
-      "keyColor": "22;38;2;184;255;184"
+      "key": "Distro"
     },
     {
       "type": "kernel",
-      "key": " ",
-      "keyColor": "22;38;2;184;255;184"
+      "key": "Kernel"
     },
     {
       "type": "cpu",
-      "key": " ",
-      "keyColor": "22;38;2;184;255;184"
+      "key": "CPU"
     },
     {
       "type": "gpu",
-      "key": "󰢮 ",
-      "keyColor": "22;38;2;184;255;184"
+      "key": "GPU"
     },
     {
       "type": "memory",
-      "key": " ",
-      "keyColor": "22;38;2;184;255;184",
+      "key": "Memory",
       "format": "{1} / {2}"
     },
     {
       "type": "packages",
-      "key": " ",
-      "keyColor": "22;38;2;184;255;184"
+      "key": "Packages"
     },
     {
       "type": "shell",
-      "key": " ",
-      "keyColor": "22;38;2;184;255;184"
+      "key": "Shell"
     },
     {
       "type": "terminal",
-      "key": " ",
-      "keyColor": "22;38;2;184;255;184"
+      "key": "Terminal"
     },
     {
       "type": "wm",
       "format": "{} ({3})",
-      "key": " ",
-      "keyColor": "22;38;2;184;255;184"
+      "key": "WM"
     },
     {
       "type": "uptime",
-      "key": " ",
-      "keyColor": "22;38;2;184;255;184"
+      "key": "Uptime"
     },
     "break",
     {
