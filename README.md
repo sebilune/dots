@@ -1,4 +1,4 @@
-# Quick Install (Debian-based)
+# Quick Install (Debian)
 
 Sets up the basics I use in headless environments, such as packages, shell, brew, and the firewall.
 
