@@ -14,10 +14,10 @@ My 'rice' for machines running desktop Linux is constantly changing. I’ll upda
 
 ## Desktop Environment
 
-Shell: GNOME 51.2
-Cursor theme: breeze_cursors
-Icon theme: Hatter
-System font: Ubuntu Sans
+- Shell: GNOME 51.2
+- Cursor theme: breeze_cursors
+- Icon theme: Hatter
+- System font: Ubuntu Sans
 
 Currently loaded extensions:
 - Alphabetical App Grid (https://github.com/stuarthayhurst/alphabetical-grid-extension)
