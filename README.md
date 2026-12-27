@@ -1,8 +1,10 @@
-# Quick Install (Debian)
+# Quick Install
 
 Sets up the basics I use in headless environments, such as packages, shell, brew, and the firewall.
 
 I’m not sure why you’d run this, it’s mainly for my own systems.
+
+### Debian
 
 ```bash
 wget -qO- https://raw.githubusercontent.com/sebilune/dots/refs/heads/main/setup-deb.sh | bash
