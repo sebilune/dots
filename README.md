@@ -14,19 +14,21 @@ My 'rice' for machines running desktop Linux is constantly changing. I’ll upda
 
 ## Desktop Environment
 
-Shell: GNOME 51.0
+Shell: GNOME 51.2
 Cursor theme: breeze_cursors
 Icon theme: Hatter
 System font: Ubuntu Sans
 
 Currently loaded extensions:
-- Dash to Dock (https://ubuntu.github.io/dash-to-dock/)
+- Alphabetical App Grid (https://github.com/stuarthayhurst/alphabetical-grid-extension)
+- Better Tray Icons (https://bti.nexaknight.com)
+- Draw On Gnome (https://github.com/daveprowse/Draw-On-Gnome)
+- Hide minimized (https://github.com/danigm/hide-minimized)
 - Just Perfection (https://gitlab.gnome.org/jrahmatzadeh/just-perfection)
+- Logout in Power Menu (https://github.com/codegod100/logout-in-power-menu)
 - Medialine (https://github.com/funinkina/medialine)
 - Panel Islands (https://github.com/daunkolo567-cmd/panel-islands)
 - Privacy Quick Settings (https://github.com/stuarthayhurst/privacy-menu-extension)
 - Rounded Window Corners Native (https://github.com/ztrahmet/rounded-window-corners)
 - Vitals (https://github.com/corecoding/Vitals)
 - Workspace Number Indicator (https://github.com/nielsonrolim/workspace-number-indicator)
-
-Installed but not enabled: Top Panel Logo, Transparent Top Bar (Adjustable transparency)
