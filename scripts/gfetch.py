@@ -177,7 +177,7 @@ print(format_field("Cursor theme", interface_setting("cursor-theme")))
 print(format_field("Icon theme", interface_setting("icon-theme")))
 print(format_field("System font", interface_setting("font-name")))
 print()
-print(f"Currently loaded extensions ({len(loaded)}):")
+print(f"**Extensions ({len(loaded)}):**" if md else f"Extensions ({len(loaded)}):")
 if live_error:
     print(f"- Unknown ({live_error})")
 elif loaded:
