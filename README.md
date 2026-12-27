@@ -10,18 +10,18 @@ I’m not sure why you’d run this, it’s mainly for my own systems.
 wget -qO- https://raw.githubusercontent.com/sebilune/dots/refs/heads/main/setup-deb.sh | bash
 ```
 
-# GUI
+# Desktop
 
-My 'rice' for machines running desktop Linux is constantly changing. I’ll update the README with my common enabled extensions/settings rather than dumping the configs.
+My rice for machines running desktop Linux is constantly changing. I’ll update the README with my common enabled extensions/settings rather than dumping the configs.
 
-## Desktop Environment
+## Environment
 
 - **Shell:** GNOME 51.2
 - **Cursor theme:** breeze_cursors
 - **Icon theme:** Hatter
 - **System font:** Ubuntu Sans
 
-Currently loaded extensions (12):
+**Extensions (12):**
 1. [Alphabetical App Grid](https://github.com/stuarthayhurst/alphabetical-grid-extension)
 2. [Better Tray Icons](https://bti.nexaknight.com)
 3. [Draw On Gnome](https://github.com/daveprowse/Draw-On-Gnome)
