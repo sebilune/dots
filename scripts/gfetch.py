@@ -182,11 +182,11 @@ if live_error:
     print(f"- Unknown ({live_error})")
 elif loaded:
     for index, details in enumerate(loaded, start=1):
-        if details["url"]:
-            link = f" ([Link]({details['url']}))" if md else f" ({details['url']})"
+        if md and details["url"]:
+            print(f"{index}. [{details['name']}]({details['url']})")
         else:
-            link = ""
-        print(f"{index}. {details['name']}{link}")
+            link = f" ({details['url']})" if details["url"] else ""
+            print(f"{index}. {details['name']}{link}")
 else:
     print("- None")
 
