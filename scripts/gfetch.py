@@ -160,10 +160,10 @@ for uuid in unloaded_uuids:
         unloaded.append(details)
 unloaded.sort(key=lambda details: details["name"].casefold())
 
-print(f"Shell: GNOME {shell_version()}")
-print(f"Cursor theme: {interface_setting('cursor-theme')}")
-print(f"Icon theme: {interface_setting('icon-theme')}")
-print(f"System font: {interface_setting('font-name')}")
+print(f"- Shell: GNOME {shell_version()}")
+print(f"- Cursor theme: {interface_setting('cursor-theme')}")
+print(f"- Icon theme: {interface_setting('icon-theme')}")
+print(f"- System font: {interface_setting('font-name')}")
 print()
 print("Currently loaded extensions:")
 if live_error:
