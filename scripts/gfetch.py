@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 
+import argparse
 import ast
 import json
 import re
@@ -160,18 +161,32 @@ for uuid in unloaded_uuids:
         unloaded.append(details)
 unloaded.sort(key=lambda details: details["name"].casefold())
 
-print(f"- Shell: GNOME {shell_version()}")
-print(f"- Cursor theme: {interface_setting('cursor-theme')}")
-print(f"- Icon theme: {interface_setting('icon-theme')}")
-print(f"- System font: {interface_setting('font-name')}")
+parser = argparse.ArgumentParser(description="Display GNOME system and extension info.")
+parser.add_argument("-md", action="store_true", help="Format output as Markdown")
+args = parser.parse_args()
+md = args.md
+
+def format_field(label, value):
+    if md:
+        return f"- **{label}:** {value}"
+    return f"{label}: {value}"
+
+
+print(format_field("Shell", f"GNOME {shell_version()}"))
+print(format_field("Cursor theme", interface_setting("cursor-theme")))
+print(format_field("Icon theme", interface_setting("icon-theme")))
+print(format_field("System font", interface_setting("font-name")))
 print()
-print("Currently loaded extensions:")
+print(f"Currently loaded extensions ({len(loaded)}):")
 if live_error:
     print(f"- Unknown ({live_error})")
 elif loaded:
-    for details in loaded:
-        link = f" ({details['url']})" if details["url"] else ""
-        print(f"- {details['name']}{link}")
+    for index, details in enumerate(loaded, start=1):
+        if details["url"]:
+            link = f" ([Link]({details['url']}))" if md else f" ({details['url']})"
+        else:
+            link = ""
+        print(f"{index}. {details['name']}{link}")
 else:
     print("- None")
 
