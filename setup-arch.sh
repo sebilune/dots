@@ -46,9 +46,13 @@ PACKAGES=(
 
   # VM
   qemu-desktop
-  virt-manager
   libvirt
   dnsmasq
+
+  # Apps
+  kitty
+  mpv
+  virt-manager
 
   # Misc
   fastfetch
