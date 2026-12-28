@@ -105,6 +105,29 @@ sudo usermod -aG libvirt "$USER"
 echo -e "\n[i]${GREEN} Setting up Flathub:${RESET}\n"
 flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
 
+echo -e "\n[i]${GREEN} Installing Flatpaks:${RESET}\n"
+FLATPAKS=(
+  # Need
+  io.github.kolunmi.Bazaar
+  com.github.tchx84.Flatseal
+  org.gtk.Gtk3theme.adw-gtk3-dark
+  io.github.ungoogled_software.ungoogled_chromium
+  eu.betterbird.Betterbird
+
+  # Extra
+  com.transmissionbt.Transmission
+  org.torproject.torbrowser-launcher
+  com.spotify.Client
+  com.notesnook.Notesnook
+  com.dec05eba.gpu_screen_recorder
+
+  # Gaming
+  com.usebottles.bottles
+  org.vinegarhq.Sober
+  com.valvesoftware.Steam
+)
+flatpak install -y flathub "${FLATPAKS[@]}"
+
 # Default shell
 echo -e "\n[i]${GREEN} Setting default shell:${RESET}\n"
 sudo usermod -s "$(command -v zsh)" "$USER"
