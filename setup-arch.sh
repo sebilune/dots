@@ -52,6 +52,7 @@ PACKAGES=(
 
   # Misc
   fastfetch
+  flatpak
 )
 
 echo -e "\n[i]${GREEN} Installing system packages (pacman):${RESET}\n"
@@ -99,6 +100,10 @@ sudo systemctl enable --now libvirtd
 # Groups
 echo -e "\n[i]${GREEN} Adding user to required groups:${RESET}\n"
 sudo usermod -aG libvirt "$USER"
+
+# Flatpak
+echo -e "\n[i]${GREEN} Setting up Flathub:${RESET}\n"
+flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
 
 # Default shell
 echo -e "\n[i]${GREEN} Setting default shell:${RESET}\n"
