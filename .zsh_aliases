@@ -16,7 +16,6 @@ alias s='btop'
 alias c='clear'
 alias l='eza -l'
 alias t='tmux a || tmux'
-alias u='sudo dnf upgrade && sudo dnf autoremove'
 alias e='exit'
 
 # ==================
