@@ -4,10 +4,8 @@
 # Any
 # ===
 
-alias jdk='sudo update-alternatives --config java'
 alias fetch='fastfetch'
 alias vim='nvim'
-alias battery='upower -d'
 
 # ===============
 # Keybinds/Single
