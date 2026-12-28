@@ -44,6 +44,12 @@ PACKAGES=(
   bun
   github-cli
 
+  # VM
+  qemu-desktop
+  virt-manager
+  libvirt
+  dnsmasq
+
   # Misc
   fastfetch
 )
@@ -85,6 +91,14 @@ sudo ufw allow ssh
 sudo ufw --force enable
 sudo systemctl enable --now ufw
 sudo ufw reload
+
+# Services
+echo -e "\n[i]${GREEN} Enabling required services:${RESET}\n"
+sudo systemctl enable --now libvirtd
+
+# Groups
+echo -e "\n[i]${GREEN} Adding user to required groups:${RESET}\n"
+sudo usermod -aG libvirt "$USER"
 
 # Default shell
 echo -e "\n[i]${GREEN} Setting default shell:${RESET}\n"
