@@ -114,10 +114,10 @@ cp -vrt $HOME .tmux.conf .zsh* .config .gitconfig
 mkdir -p $HOME/Code/Scripts
 cp -vt $HOME/Code/Scripts ./scripts/*
 
-# Symlink update.sh copy to ~/.local/bin/update
+# Symlink update-deb.sh copy to ~/.local/bin/update
 mkdir -p $HOME/.local/bin/
 if [ ! -L "$HOME/.local/bin/update" ]; then
-  ln -sf $HOME/Code/Scripts/update.sh $HOME/.local/bin/update
+  ln -sf $HOME/Code/Scripts/update-deb.sh $HOME/.local/bin/update
 fi
 
 # Cleanup
