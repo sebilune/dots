@@ -65,11 +65,12 @@ Follow common Apple/Google modern web and accessibility guidelines mapped to Tai
 
 - **Consent:** Never create git commits without explicit user confirmation and consent.
 - **Co-author:** Never add an AI co-author trailer or otherwise attribute commit authorship to AI; all commits must be authored as the user.
-- **Propose Commits:** After every change in a repository owned by the user, propose a commit in the chat.
+- **Propose Commits:** After any file change, run a git diff and propose a commit for the relevant changes at the end of your message.
 - **Pushing:** Never run `git push` under any circumstances. Pushing changes is strictly reserved for the user.
 - **Commit Format:** When committing, follow semantic commit conventions:
   - Semantic title in lowercase (e.g., `feat: ...`, `fix: ...`, `refactor: ...`)
-  - Bulleted body if needed where each bullet point has the first letter capitalized and no trailing period.
+  - Optional scope in parentheses (e.g., `feat(auth): ...`)
+  - Bulleted body in present tense if needed where each bullet point has the first letter capitalized and no trailing period.
 
 ### Example
 
