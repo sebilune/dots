@@ -8,6 +8,31 @@ log_info() {
   printf "\n[i]%s %s%s\n\n" "$green" "$1" "$reset"
 }
 
+link_or_copy() {
+  local source="$1"
+  local destination="$2"
+
+  if [ -d "$source" ] && [ ! -L "$source" ]; then
+    mkdir -p "$destination"
+    if [ "$install_mode" = "1" ]; then
+      cp -a "$source"/. "$destination"/
+    else
+      local child
+      for child in "$source"/* "$source"/.[!.]* "$source"/..?*; do
+        [ -e "$child" ] || continue
+        link_or_copy "$child" "$destination/$(basename "$child")"
+      done
+    fi
+  elif [ "$install_mode" = "1" ]; then
+    if [ -L "$destination" ]; then
+      rm -f "$destination"
+    fi
+    cp -a "$source" "$destination"
+  else
+    ln -sfnT "$source" "$destination"
+  fi
+}
+
 # Update system and upgrade packages
 log_info "Updating system packages:"
 sudo pacman -Syu --noconfirm
@@ -158,22 +183,37 @@ log_info "Finalizing:"
 mkdir -p "$HOME/.local/share/fastfetch/images"
 cp -v assets/fastfetch/ff.txt "$HOME/.local/share/fastfetch/images/ff.txt"
 
-# Copy dotfiles
-cp -vrt "$HOME" .tmux.conf .zsh* .config .gitconfig
+# Choose how dotfiles and scripts are installed
+log_info "Install dotfiles and scripts as symlinks or copies?"
+printf '  * 0: Symlink (default)\n'
+printf '  * 1: Copy\n'
+read -r -p 'Select [0]: ' install_mode
+install_mode="${install_mode:-0}"
+case "$install_mode" in
+  0|1) ;;
+  *) echo "Invalid selection: choose 0 or 1." >&2; exit 1 ;;
+esac
 
-# Make nvm available in Zsh
-if ! grep -qxF 'source /usr/share/nvm/init-nvm.sh' "$HOME/.zshrc"; then
-  printf '\nsource /usr/share/nvm/init-nvm.sh\n' >> "$HOME/.zshrc"
-fi
+# Install dots
+for item in .tmux.conf .zsh* .config .gitconfig; do
+  [ -e "$item" ] || continue
+  link_or_copy "$DOTS_DIR/$item" "$HOME/$item"
+done
 
-# Copy scripts
+# Install scripts (~/Code/Scripts)
 mkdir -p "$HOME/Code/Scripts"
-cp -vt "$HOME/Code/Scripts" ./scripts/*
+for item in "$DOTS_DIR"/scripts/*; do
+  [ -e "$item" ] || continue
+  link_or_copy "$item" "$HOME/Code/Scripts/$(basename "$item")"
+done
 
-# Symlink update.sh copy to ~/.local/bin/update
-mkdir -p $HOME/.local/bin/
-if [ ! -L "$HOME/.local/bin/update" ]; then
-  ln -sf $HOME/Code/Scripts/update.sh $HOME/.local/bin/update
+# Install the update command (~/.local/bin)
+mkdir -p "$HOME/.local/bin"
+if [ "$install_mode" = "1" ]; then
+  rm -f "$HOME/.local/bin/update"
+  cp -f "$DOTS_DIR/scripts/update.sh" "$HOME/.local/bin/update"
+else
+  ln -sfnT "$DOTS_DIR/scripts/update.sh" "$HOME/.local/bin/update"
 fi
 
 # Cleanup
