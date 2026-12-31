@@ -1466,6 +1466,7 @@
   {
     "context": "vim_mode == insert",
     "bindings": {
+      "tab": "editor::Tab",
       "left": "editor::MoveLeft",
       "right": "editor::MoveRight",
       "up": "editor::MoveUp",
