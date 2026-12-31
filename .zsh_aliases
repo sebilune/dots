@@ -32,6 +32,14 @@ alias ll='eza -l'
 alias python='python3'
 alias py='python'
 
+# ========
+# Packages
+# ========
+
+alias get='sudo pacman -Syu --needed'
+alias rem='sudo pacman -Rns'
+alias search='sudo pacman -Ss'
+
 # ===
 # Git
 # ===
