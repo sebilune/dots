@@ -6,6 +6,7 @@
 
 alias fetch='fastfetch'
 alias vim='nvim'
+alias zed='zeditor'
 
 # ===============
 # Keybinds/Single
