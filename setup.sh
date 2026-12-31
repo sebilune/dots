@@ -2,11 +2,14 @@
 
 set -eu
 
-GREEN="\e[1;32m"
-RESET="\e[0m"
+log_info() {
+  local green="\033[1;32m"
+  local reset="\033[0m"
+  printf "\n[i]%s %s%s\n\n" "$green" "$1" "$reset"
+}
 
 # Update system and upgrade packages
-echo -e "[i]${GREEN} Updating system packages:${RESET}\n"
+log_info "Updating system packages:"
 sudo pacman -Syu --noconfirm
 
 # System packages
@@ -64,7 +67,7 @@ PACKAGES=(
   flatpak
 )
 
-echo -e "\n[i]${GREEN} Installing system packages (pacman):${RESET}\n"
+log_info "Installing system packages (pacman):"
 sudo pacman -S --needed --noconfirm "${PACKAGES[@]}"
 
 # Clone repo if running script standalone
@@ -79,42 +82,42 @@ elif [ -f "./.tmux.conf" ] && [ -d "./.git" ]; then
 elif [ -d "$DOTS_DIR/.git" ]; then
   cd "$DOTS_DIR"
 else
-  echo -e "\n[i]${GREEN} Cloning repository:${RESET}\n"
+  log_info "Cloning repository:"
   mkdir -p "$(dirname "$DOTS_DIR")"
   git clone "$REPO_URL" "$DOTS_DIR"
   cd "$DOTS_DIR"
 fi
 
 # Node.js via nvm
-echo -e "\n[i]${GREEN} Installing Node.js via nvm:${RESET}\n"
+log_info "Installing Node.js via nvm:"
 export NVM_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/nvm"
 source /usr/share/nvm/init-nvm.sh
 nvm install --lts
 
 # Bun packages
-echo -e "\n[i]${GREEN} Installing user packages (bun):${RESET}\n"
+log_info "Installing user packages (bun):"
 bun install -g vite npm-check-updates wrangler
 
 # Firewall
-echo -e "\n[i]${GREEN} Setting up firewall:${RESET}\n"
+log_info "Setting up firewall:"
 sudo ufw allow ssh
 sudo ufw --force enable
 sudo systemctl enable --now ufw
 sudo ufw reload
 
 # Services
-echo -e "\n[i]${GREEN} Enabling required services:${RESET}\n"
+log_info "Enabling required services:"
 sudo systemctl enable --now libvirtd
 
 # Groups
-echo -e "\n[i]${GREEN} Adding user to required groups:${RESET}\n"
+log_info "Adding user to required groups:"
 sudo usermod -aG libvirt "$USER"
 
 # Flatpak
-echo -e "\n[i]${GREEN} Setting up Flathub:${RESET}\n"
+log_info "Setting up Flathub:"
 flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
 
-echo -e "\n[i]${GREEN} Installing Flatpaks:${RESET}\n"
+log_info "Installing Flatpaks:"
 FLATPAKS=(
   # Need
   io.github.kolunmi.Bazaar
@@ -137,19 +140,19 @@ FLATPAKS=(
 flatpak install -y flathub "${FLATPAKS[@]}"
 
 # Default shell
-echo -e "\n[i]${GREEN} Setting default shell:${RESET}\n"
+log_info "Setting default shell:"
 sudo usermod -s "$(command -v zsh)" "$USER"
 echo "usermod: shell is $(getent passwd "$USER" | cut -d: -f7)"
 
 # Shell plugins
 if [ ! -d "$HOME/.zsh/zsh-syntax-highlighting" ]; then
-  echo -e "\n[i]${GREEN} Installing shell plugins:${RESET}\n"
+  log_info "Installing shell plugins:"
   mkdir -p "$HOME/.zsh"
   git clone https://github.com/zsh-users/zsh-syntax-highlighting.git \
     "$HOME/.zsh/zsh-syntax-highlighting"
 fi
 
-echo -e "\n[i]${GREEN} Finalizing:${RESET}\n"
+log_info "Finalizing:"
 
 # Copy assets
 mkdir -p "$HOME/.local/share/fastfetch/images"
@@ -176,4 +179,4 @@ fi
 # Cleanup
 rm -f "$HOME"/.bash* "$HOME"/.profile
 
-echo -e "\n[i]${GREEN} Done.${RESET}"
+log_info "Done."
