@@ -103,7 +103,7 @@
     "git_status": true,
   },
   "buffer_font_family": "JetBrains Mono",
-  "buffer_font_size": 16.0,
+  "buffer_font_size": 18.0,
 
   // ================
   // Edit Predictions
@@ -146,7 +146,7 @@
   // ========
   "terminal": {
     "flexible": true,
-    "font_size": 16.0,
+    "font_size": 18.0,
     "font_family": "JetBrains Mono",
     "line_height": "standard",
   },
@@ -188,5 +188,5 @@
     "diagnostics": false,
     "metrics": false,
     "anthropic_retention": false,
-  }
+  },
 }
