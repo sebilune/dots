@@ -3,8 +3,8 @@
 set -eu
 
 log_info() {
-  local green="\033[1;32m"
-  local reset="\033[0m"
+  local green=$'\033[1;32m'
+  local reset=$'\033[0m'
   printf "\n[i]%s %s%s\n\n" "$green" "$1" "$reset"
 }
 
