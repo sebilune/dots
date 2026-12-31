@@ -382,7 +382,6 @@
       "escape": "vim::NormalBefore",
       "ctrl-x": null,
       "ctrl-x ctrl-o": "editor::ShowCompletions",
-      "ctrl-x ctrl-a": "assistant::InlineAssist", // zed specific
       "ctrl-x ctrl-c": "editor::ShowEditPrediction", // zed specific
       "ctrl-x ctrl-l": "editor::ToggleCodeActions", // zed specific
       "ctrl-x ctrl-z": "editor::Cancel",
@@ -410,6 +409,8 @@
   {
     "context": "showing_completions",
     "bindings": {
+      "down": "menu::SelectNext",
+      "up": "menu::SelectPrevious",
       "ctrl-d": "vim::ScrollDown",
       "ctrl-u": "vim::ScrollUp",
       "ctrl-y": "vim::LineUp",
@@ -1067,6 +1068,8 @@
       "k": "vim::MenuSelectPrevious",
       "down": "vim::MenuSelectNext",
       "up": "vim::MenuSelectPrevious",
+      "left": "project_panel::CollapseSelectedEntry",
+      "right": "project_panel::ExpandSelectedEntry",
       "l": "project_panel::ExpandSelectedEntry",
       "shift-d": "project_panel::Delete",
       "shift-r": "project_panel::Rename",
@@ -1112,6 +1115,8 @@
       "k": "vim::MenuSelectPrevious",
       "down": "vim::MenuSelectNext",
       "up": "vim::MenuSelectPrevious",
+      "left": "outline_panel::CollapseSelectedEntry",
+      "right": "outline_panel::ExpandSelectedEntry",
       "l": "outline_panel::ExpandSelectedEntry",
       "shift-g": "menu::SelectLast",
       "g g": "menu::SelectFirst",
@@ -1161,6 +1166,8 @@
     "bindings": {
       "j": "vim::MenuSelectNext",
       "k": "vim::MenuSelectPrevious",
+      "down": "vim::MenuSelectNext",
+      "up": "vim::MenuSelectPrevious",
       "ctrl-d": "git_graph::ScrollDown",
       "ctrl-u": "git_graph::ScrollUp",
       "shift-g": "menu::SelectLast",
@@ -1173,6 +1180,8 @@
     "bindings": {
       "j": "menu::SelectNext",
       "k": "menu::SelectPrevious",
+      "down": "menu::SelectNext",
+      "up": "menu::SelectPrevious",
       "g f": "menu::Confirm",
     },
   },
@@ -1201,6 +1210,14 @@
       "*": null,
       "n": null,
       "shift-n": null,
+    },
+  },
+  {
+    "context": "CommandPalette",
+    "bindings": {
+      "down": "menu::SelectNext",
+      "up": "menu::SelectPrevious",
+      "escape": "menu::Cancel",
     },
   },
   {
@@ -1272,6 +1289,8 @@
     "bindings": {
       "j": "menu::SelectNext",
       "k": "menu::SelectPrevious",
+      "down": "menu::SelectNext",
+      "up": "menu::SelectPrevious",
       "g g": "menu::SelectFirst",
       "shift-g": "menu::SelectLast",
     },
@@ -1289,6 +1308,8 @@
     "bindings": {
       "j": "menu::SelectNext",
       "k": "menu::SelectPrevious",
+      "down": "menu::SelectNext",
+      "up": "menu::SelectPrevious",
       "g g": "menu::SelectFirst",
       "shift-g": "menu::SelectLast",
       "i": "notebook::EnterEditMode",
@@ -1303,8 +1324,12 @@
     "bindings": {
       "j": "menu::SelectNext",
       "k": "menu::SelectPrevious",
+      "down": "menu::SelectNext",
+      "up": "menu::SelectPrevious",
       "h": "menu::SelectParent",
       "l": "menu::SelectChild",
+      "left": "menu::SelectParent",
+      "right": "menu::SelectChild",
       "g g": "menu::SelectFirst",
       "shift-g": "menu::SelectLast",
       "/": "agents_sidebar::FocusSidebarFilter",
@@ -1441,6 +1466,10 @@
   {
     "context": "vim_mode == insert",
     "bindings": {
+      "left": "editor::MoveLeft",
+      "right": "editor::MoveRight",
+      "up": "editor::MoveUp",
+      "down": "editor::MoveDown",
       "ctrl-v": "editor::Paste",
     },
   },
@@ -1508,13 +1537,4 @@
     },
   },
 
-  // ======
-  // Agents
-  // ======
-  {
-    "context": "!AcpThread > Editor && mode == full",
-    "bindings": {
-      "ctrl-i": "assistant::InlineAssist",
-    },
-  },
 ]
