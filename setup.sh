@@ -179,20 +179,20 @@ fi
 
 log_info "Finalizing:"
 
-# Copy assets
-mkdir -p "$HOME/.local/share/fastfetch/images"
-cp -v assets/fastfetch/ff.txt "$HOME/.local/share/fastfetch/images/ff.txt"
-
-# Choose how dotfiles and scripts are installed
-log_info "Install dotfiles and scripts as symlinks or copies?"
+# Choose how dotfiles, scripts, and assets are installed
+log_info "Install as symlinks to this repo or copies?"
 printf '  * 0: Symlink (default)\n'
 printf '  * 1: Copy\n'
-read -r -p 'Select [0]: ' install_mode
+read -r -p 'Select: ' install_mode
 install_mode="${install_mode:-0}"
 case "$install_mode" in
   0|1) ;;
   *) echo "Invalid selection: choose 0 or 1." >&2; exit 1 ;;
 esac
+
+# Install assets
+mkdir -p "$HOME/.local/share/fastfetch/images"
+link_or_copy "$DOTS_DIR/assets/fastfetch/ff.txt" "$HOME/.local/share/fastfetch/images/ff.txt"
 
 # Install dots
 for item in .tmux.conf .zsh* .config .gitconfig; do
