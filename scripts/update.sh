@@ -10,7 +10,7 @@ log_info() {
 
 log_info "Updating system packages:"
 
-sudo pacman -Syu
+sudo pacman -Syu --noconfirm
 
 log_info "Updating user packages:"
 
