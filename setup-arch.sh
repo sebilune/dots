@@ -28,14 +28,12 @@ PACKAGES=(
   ufw
   zram-generator
 
-  # Shell
+  # Dev
+  vim
   eza
   zoxide
   zsh
   bat
-
-  # Dev
-  vim
   neovim
   tmux
   fzf
@@ -52,10 +50,17 @@ PACKAGES=(
   # Apps
   kitty
   mpv
+  pavucontrol
   virt-manager
+  zed
+
+  # Gaming
+  steam-devices
 
   # Misc
   fastfetch
+  adw-gtk-theme
+  breeze-cursors
   flatpak
 )
 
@@ -121,7 +126,6 @@ FLATPAKS=(
   # Extra
   com.transmissionbt.Transmission
   org.torproject.torbrowser-launcher
-  com.spotify.Client
   com.notesnook.Notesnook
   com.dec05eba.gpu_screen_recorder
 
@@ -162,6 +166,12 @@ fi
 # Copy scripts
 mkdir -p "$HOME/Code/Scripts"
 cp -vt "$HOME/Code/Scripts" ./scripts/*
+
+# Symlink update-arch.sh copy to ~/.local/bin/update
+mkdir -p $HOME/.local/bin/
+if [ ! -L "$HOME/.local/bin/update" ]; then
+  ln -sf $HOME/Code/Scripts/update-arch.sh $HOME/.local/bin/update
+fi
 
 # Cleanup
 rm -f "$HOME"/.bash* "$HOME"/.profile
