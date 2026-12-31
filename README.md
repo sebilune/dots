@@ -1,13 +1,13 @@
 # Quick Install
 
-Sets up the basics I use in headless environments, such as packages, shell, brew, and the firewall.
+Sets up the basics I use in headless environments, including packages, shell, and the firewall.
 
 I’m not sure why you’d run this, it’s mainly for my own systems.
 
-### Debian
+### Arch Linux
 
 ```bash
-wget -qO- https://raw.githubusercontent.com/sebilune/dots/refs/heads/main/setup-deb.sh | bash
+wget -qO- https://raw.githubusercontent.com/sebilune/dots/refs/heads/main/setup-arch.sh | bash
 ```
 
 # Desktop
