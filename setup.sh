@@ -167,10 +167,10 @@ fi
 mkdir -p "$HOME/Code/Scripts"
 cp -vt "$HOME/Code/Scripts" ./scripts/*
 
-# Symlink update-arch.sh copy to ~/.local/bin/update
+# Symlink update.sh copy to ~/.local/bin/update
 mkdir -p $HOME/.local/bin/
 if [ ! -L "$HOME/.local/bin/update" ]; then
-  ln -sf $HOME/Code/Scripts/update-arch.sh $HOME/.local/bin/update
+  ln -sf $HOME/Code/Scripts/update.sh $HOME/.local/bin/update
 fi
 
 # Cleanup

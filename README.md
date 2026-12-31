@@ -7,7 +7,7 @@ I’m not sure why you’d run this, it’s mainly for my own systems.
 ### Arch Linux
 
 ```bash
-wget -qO- https://raw.githubusercontent.com/sebilune/dots/refs/heads/main/setup-arch.sh | bash
+wget -qO- https://raw.githubusercontent.com/sebilune/dots/refs/heads/main/setup.sh | bash
 ```
 
 # Desktop
