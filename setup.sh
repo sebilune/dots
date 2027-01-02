@@ -55,6 +55,7 @@ PACKAGES=(
   # System
   ufw
   zram-generator
+  noto-fonts-cjk
 
   # Dev
   vim
@@ -69,6 +70,7 @@ PACKAGES=(
   nvm
   bun
   github-cli
+  alsa-utils
 
   # VM
   qemu-desktop
